@@ -13,7 +13,12 @@ Users will be able to:
 * View portfolio information
 * Render portfolio pages using React UI
 
-This project is designed to demonstrate **REST API development using Flask** and **Frontend development using React**.
+This project is designed to demonstrate:
+
+* Flask REST API development
+* Backend modular architecture
+* Frontend integration using React
+* Professional project structuring
 
 ---
 
@@ -21,7 +26,7 @@ This project is designed to demonstrate **REST API development using Flask** and
 
 The main objectives of this project are:
 
-* Learn Flask REST API development
+* Learn Flask REST API development step-by-step
 * Build backend using modular architecture
 * Implement CRUD operations
 * Connect Flask backend with React frontend
@@ -33,44 +38,176 @@ The main objectives of this project are:
 
 # 🏗️ Project Architecture
 
-This project will follow a **Frontend–Backend separation architecture**.
+This project follows a **Frontend–Backend separation architecture**.
 
-```
-job_portfolio_app/
+```text
+PROJECTS/
 │
 ├── backend/              # Flask REST API
 │
-├── ui/                   # React Frontend
-│
-├── README.md             # Project Documentation
+├── frontend/             # React Frontend (planned)
 │
 ├── run.py                # Backend Runner
+│
+└── README.md             # Project Documentation
 ```
 
 ---
 
-# ⚙️ Backend Architecture (Planned)
+# ⚙️ Backend Architecture (Implemented)
 
-The backend will use **Flask** and follow a layered structure:
+We have created a **modular Flask backend structure** to separate responsibilities and improve maintainability.
 
-```
+```text
 backend/
 │
 ├── app.py                # Flask App Initialization
+├── config.py             # Configuration file (future use)
+├── requirements.txt      # Project dependencies
+├── __init__.py           # Makes backend a Python package
 │
-├── routes/               # API Routes
-│   └── portfolio_routes.py
+├── routes/               # API Routes Layer
+│   ├── portfolio_routes.py
+│   └── __init__.py
 │
-├── models/               # Data Handling
-│   └── portfolio_model.py
+├── models/               # Data Handling Layer
+│   ├── portfolio_model.py
+│   └── __init__.py
 │
-├── utils/                # Helper Functions
-│   └── id_generator.py
+├── utils/                # Utility Functions
+│   ├── id_generator.py
+│   └── __init__.py
 ```
 
 ---
 
-# 🧾 Portfolio Data Structure
+# 📌 Why We Created This Structure
+
+This structure follows **industry best practices**.
+
+Each folder has a clear purpose:
+
+## `app.py`
+
+Purpose:
+
+* Initializes Flask application
+* Enables CORS
+* Registers API routes
+* Defines health check route
+
+Why needed:
+
+This file acts as the **central backend initializer**.
+
+---
+
+## `routes/`
+
+Contains:
+
+```text
+portfolio_routes.py
+```
+
+Purpose:
+
+* Defines API endpoints
+* Handles HTTP requests
+* Connects frontend to backend logic
+
+Why needed:
+
+Separates **API layer from business logic**.
+
+---
+
+## `models/`
+
+Contains:
+
+```text
+portfolio_model.py
+```
+
+Purpose:
+
+* Handles data storage
+* Manages portfolio records
+* Performs CRUD operations
+
+Why needed:
+
+Separates **data logic from routes**.
+
+---
+
+## `utils/`
+
+Contains:
+
+```text
+id_generator.py
+```
+
+Purpose:
+
+* Generate unique portfolio IDs
+* Provide reusable helper functions
+
+Why needed:
+
+Keeps reusable logic separate.
+
+---
+
+## `config.py`
+
+Purpose:
+
+* Store application configuration
+* Database settings (future)
+* Environment variables
+
+Why needed:
+
+Central place for settings.
+
+---
+
+## `requirements.txt`
+
+Purpose:
+
+* Stores Python dependencies
+
+Current Dependencies:
+
+```text
+Flask
+Flask-Cors
+```
+
+Why needed:
+
+Allows environment replication.
+
+---
+
+## `run.py`
+
+Purpose:
+
+* Starts Flask server
+* Entry point of backend
+
+Why needed:
+
+Keeps application startup separate from app logic.
+
+---
+
+# 🧾 Portfolio Data Structure (Planned)
 
 Each portfolio will contain:
 
@@ -101,13 +238,23 @@ Each portfolio will contain:
 
 ---
 
+# 🔌 Implemented API Endpoints (Current)
+
+These APIs are already implemented.
+
+| Method | Endpoint     | Description          |
+| ------ | ------------ | -------------------- |
+| GET    | /            | Health Check         |
+| GET    | /portfolios/ | Test Portfolio Route |
+
+---
+
 # 🔌 Planned API Endpoints
 
-These APIs will be implemented step-by-step.
+Upcoming APIs:
 
 | Method | Endpoint         | Description          |
 | ------ | ---------------- | -------------------- |
-| GET    | /                | Health Check         |
 | GET    | /portfolios      | Get all portfolios   |
 | GET    | /portfolios/<id> | Get single portfolio |
 | POST   | /portfolios      | Create portfolio     |
@@ -118,11 +265,11 @@ These APIs will be implemented step-by-step.
 
 # 🧪 API Testing
 
-All APIs will be tested using:
+APIs will be tested using:
 
-* Postman
-* Browser (for health check)
-* React UI integration (later stage)
+* Browser (Health Check)
+* Postman (All CRUD APIs)
+* React UI (Later Phase)
 
 ---
 
@@ -149,59 +296,83 @@ All APIs will be tested using:
 
 # 📅 Development Phases
 
-This project will be built in structured phases.
+---
+
+## ✅ Phase 1 — Backend Setup (Completed)
+
+Completed Tasks:
+
+✔ Created backend folder structure
+✔ Added modular architecture
+✔ Created Flask app factory
+✔ Implemented blueprint routing
+✔ Added health check route
+✔ Created run.py entry point
+✔ Configured Python packages
+✔ Installed Flask dependencies
+
+Status:
+
+✅ Completed
 
 ---
 
-## Phase 1 — Backend Setup
+## 🔄 Phase 2 — Portfolio CRUD APIs (Next)
 
-* Create project structure
-* Setup Flask app
-* Create health check API
-* Setup routing structure
-
-Status: ⏳ Not Started
-
----
-
-## Phase 2 — Portfolio CRUD APIs
+Upcoming Tasks:
 
 * Create Portfolio Model
-* Implement GET APIs
-* Implement POST APIs
-* Implement PUT APIs
-* Implement DELETE APIs
+* Implement in-memory storage
+* Generate unique IDs
+* Create POST API
+* Create GET APIs
+* Create PUT API
+* Create DELETE API
 
-Status: ⏳ Not Started
+Status:
+
+⏳ Starting Next
 
 ---
 
-## Phase 3 — Validation & Error Handling
+## ⏳ Phase 3 — Validation & Error Handling
+
+Future Tasks:
 
 * Input validation
 * Proper HTTP status codes
-* Error handling
+* Exception handling
 
-Status: ⏳ Not Started
+Status:
+
+⏳ Not Started
 
 ---
 
-## Phase 4 — Database Integration (Future)
+## ⏳ Phase 4 — Database Integration
 
-* Replace list storage
+Future Tasks:
+
+* Replace in-memory storage
 * Use SQLite database
 
-Status: ⏳ Not Started
+Status:
+
+⏳ Not Started
 
 ---
 
-## Phase 5 — React Frontend (Future)
+## ⏳ Phase 5 — React Frontend
 
-* Create UI
+Future Tasks:
+
+* Create React UI
 * Connect APIs
-* Display portfolio pages
+* Display portfolio page
 
-Status: ⏳ Not Started
+Status:
+
+⏳ Not Started
 
 ---
 
@@ -209,32 +380,36 @@ Status: ⏳ Not Started
 
 During development:
 
-* Every new feature will be documented
-* Folder changes will update README
-* API changes will update endpoint table
-* New dependencies will be recorded
-* Testing steps will be documented
+* Every new feature must update README
+* Every API must be documented
+* Folder changes must be recorded
+* New dependencies must be added
+* Testing steps must be written
 
 ---
 
 # 📄 Version History
 
-## Version 1.0
+## Version 1.1 — Backend Structure Created
 
-Initial README created.
+Updates:
 
-Includes:
-
-* Project Overview
-* Architecture Plan
-* API Plan
-* Development Phases
+* Backend modular architecture created
+* Flask project initialized
+* Routes folder created
+* Models folder created
+* Utils folder created
+* Blueprint routing added
+* Health API planned
+* run.py entry point created
 
 ---
 
 # 👩‍💻 Author
 
-Project created as part of learning **Flask REST APIs and Full-Stack Development**.
+Project created as part of learning:
+
+**Flask REST APIs and Full-Stack Development**
 
 ---
 
@@ -242,4 +417,10 @@ Project created as part of learning **Flask REST APIs and Full-Stack Development
 
 Next development step:
 
-Create backend folder structure.
+**Implement Portfolio Model (In-Memory Database)**
+
+Inside:
+
+```text
+backend/models/portfolio_model.py
+```
